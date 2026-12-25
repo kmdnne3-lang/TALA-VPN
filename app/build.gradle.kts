@@ -37,7 +37,7 @@ android {
             // the repository). Without the variables the APK stays unsigned
             // and must be signed locally before installation.
             val storeFilePath = System.getenv("TALA_SIGNING_STORE_FILE")
-            signingConfig = if (storeFilePath != null) {
+            signingConfig = if (!storeFilePath.isNullOrBlank()) {
                 signingConfigs.create("release") {
                     storeFile = file(storeFilePath)
                     storePassword = System.getenv("TALA_SIGNING_STORE_PASSWORD")
