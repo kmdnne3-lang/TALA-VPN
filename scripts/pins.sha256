@@ -1,0 +1,20 @@
+# TALA VPN core binary pins: "<sha256>  <artifact-name>"
+#
+# Created by scripts/fetch-cores.sh on the FIRST fetch of each binary.
+# Subsequent runs verify downloads against these pins and FAIL loudly
+# on any mismatch. A new artifact version requires a deliberate update:
+# re-run fetch-cores.sh with TALA_UPDATE_PINS=1 after verifying the
+# artifact came from the official release page.
+#
+# hev-socks5-tunnel is pinned by its source commit (recorded below as a
+# comment and in scripts/hev-commit.txt); it is built from source, so
+# no artifact hash applies.
+ba5dd0993cb79f43f061cdc786d1b01bd7476782696d787b4e43388daf129373  Xray-android-arm64-v8a.zip
+f64de50be70dbb916ffc1f780e1e69f633026be41939856c6e06039c8bc1d9c3  Xray-android-amd64.zip
+6e39bf29d07fe5da5424a0a3ce804a830989cc69badacb49c49b346dd1a7ee0a  aether-android-arm64.tar.gz
+d274b1e680fbbfbb7a6b1d56cd4ceb1cceae034bf0f8df43c822d6aac4de31aa  aether-android-armv7.tar.gz
+4b1c2434d4acf1263ebf48728bd4bd638209d3a9b6b7448780f92d2d49928377  aether-android-x86_64.tar.gz
+98d86dd1624552ae85a6430245f7a5b78818591f9a3444c85a9892d9e0960382  hev-socks5-tunnel-android-arm64-v8a
+abc5bcd2664477a78f3e1c79461bd2dbf29a720643bb16b96b9d224182d6b403  hev-socks5-tunnel-android-armeabi-v7a
+6faca1e10c406d3105364c7819e06defc4c01e73645e47c997c6f8070fdaee7f  hev-socks5-tunnel-android-x86_64
+# hev-socks5-tunnel 2.21.0 (official release binaries)

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (C) 2026 TALA VPN contributors -->
+<paths>
+    <!-- Diagnostics report exports (cacheDir/reports). -->
+    <cache-path name="reports" path="reports/" />
+    <!-- Update assets downloaded for verification (filesDir/updates). -->
+    <files-path name="updates" path="updates/" />
+</paths>

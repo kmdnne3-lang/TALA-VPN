@@ -1,0 +1,31 @@
+TALA VPN
+Copyright (C) 2026 TALA VPN contributors
+
+TALA VPN is licensed under the GNU Affero General Public License
+v3.0 or later (AGPL-3.0-or-later). See LICENSE for the full text.
+
+Based on architecture from:
+  * AetherMobile — github.com/QW-AI-Code/Aether (CluvexStudio/Aether),
+    AGPL-3.0-or-later. Engine supervision patterns (executable Rust
+    core in jniLibs, SOCKS-greeting readiness, identity TOMLs in a
+    private work dir) are re-implemented with attribution.
+  * WayOut — github.com/justVisiting992/WayOut, AGPL-3.0-only.
+    The MASQUE carrier learning, SNI rotation, TLS fingerprint table
+    and the Xray sockopt.dialerProxy chain shape are re-implemented
+    with attribution; no upstream source file is copied wholesale.
+    Both upstream projects' AGPL obligations apply to this derivative
+    work: corresponding source must be published for every
+    distributed APK.
+
+Bundled engines keep their own licenses (executed as separate
+processes, not statically linked):
+  * Aether core (patterniha/Aether) — AGPL-3.0
+  * Xray-core (XTLS/Xray-core official binaries) — MPL-2.0
+  * hev-socks5-tunnel (github.com/heiher/hev-socks5-tunnel) — MIT
+  * psiphon-tunnel-core inside Aether builds — GPL-3 (present in the
+    Aether release binaries; noted, not separately distributed by TALA)
+
+Acknowledged, NO code reused:
+  * Aimobix (Apache-2.0) — the repository publishes only README,
+    NOTICE and LICENSE; no source, SDK or API exists to integrate
+    against. TALA ships an honest capability report instead.

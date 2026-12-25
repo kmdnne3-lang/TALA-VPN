@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (C) 2026 TALA VPN contributors -->
+<resources>
+    <string name="tala_vpn_notification_channel_name">VPN connection state</string>
+    <string name="tala_vpn_notification_title">TALA VPN</string>
+    <string name="tala_vpn_state_connecting">Connecting tunnel…</string>
+    <string name="tala_vpn_state_connected">Tunnel active</string>
+    <string name="tala_vpn_state_disconnecting">Disconnecting…</string>
+    <string name="tala_vpn_state_disconnected">Tunnel down</string>
+</resources>

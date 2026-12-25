@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (C) 2026 TALA VPN contributors -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Gold "T" monogram on the dark launcher background. -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M34,36 L74,36 L74,44 L58,44 L58,74 L50,74 L50,44 L34,44 Z" />
+    <path
+        android:fillColor="#F5D97B"
+        android:pathData="M38,66 L70,66 L70,70 L38,70 Z" />
+</vector>

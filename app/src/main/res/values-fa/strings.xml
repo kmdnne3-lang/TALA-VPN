@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (C) 2026 TALA VPN contributors -->
+<resources>
+    <string name="app_name">TALA VPN</string>
+    <string name="splash_tagline">وی‌پی‌ان چندموتوره</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">خانه</string>
+    <string name="tab_engines">موتورها</string>
+    <string name="tab_profiles">پروفایل‌ها</string>
+    <string name="tab_tools">ابزارها</string>
+    <string name="tab_more">بیشتر</string>
+
+    <!-- Connection states -->
+    <string name="status_disconnected">قطع</string>
+    <string name="status_preparing">آماده‌سازی</string>
+    <string name="status_connecting">در حال اتصال</string>
+    <string name="status_connected">متصل</string>
+    <string name="status_reconnecting">اتصال مجدد (تلاش %1$d از %2$d)</string>
+    <string name="status_disconnecting">در حال قطع</string>
+    <string name="status_error">خطا</string>
+    <string name="connect">اتصال</string>
+    <string name="disconnect">قطع اتصال</string>
+
+    <!-- Home -->
+    <string name="exit_country">کشور خروج</string>
+    <string name="public_ip">IP عمومی</string>
+    <string name="refresh">بازآوری</string>
+    <string name="active_engine">موتور فعال</string>
+    <string name="connection_time">مدت اتصال</string>
+    <string name="download_speed">دانلود</string>
+    <string name="upload_speed">آپلود</string>
+    <string name="used_volume">حجم مصرفی</string>
+    <string name="ping">پینگ</string>
+    <string name="dns_status">DNS</string>
+    <string name="dns_system">DNS سیستم</string>
+    <string name="dns_custom">DNS سفارشی</string>
+    <string name="dns_doh">DoH</string>
+    <string name="none_measured">اندازه‌گیری نشده</string>
+    <string name="ip_lookup_failed">جست‌وجوی IP ناموفق بود: %1$s</string>
+    <string name="no_default_engine">موتوری انتخاب نشده است. مرکز موتورها را باز کنید.</string>
+
+    <!-- Engine Center -->
+    <string name="engine_center_title">مرکز موتورها</string>
+    <string name="version_label">نسخه</string>
+    <string name="native_lib">کتابخانه بومی</string>
+    <string name="installed">نصب‌شده</string>
+    <string name="not_installed">نصب نشده</string>
+    <string name="running">در حال اجرا</string>
+    <string name="stopped">متوقف</string>
+    <string name="last_error">آخرین خطا</string>
+    <string name="no_error">ندارد</string>
+    <string name="carrier_note">حامل ارتباطی داخل %1$s</string>
+    <string name="not_selectable">به‌صورت موتور مستقل قابل انتخاب نیست</string>
+    <string name="note_tor_psiphon">در این نسخه، Tor و Psiphon تنها از طریق حالت‌های موتور Aether در دسترس‌اند و موتور جداگانه‌ای نیستند.</string>
+    <string name="note_lantern">Lantern هیچ SDK اندرویدی قابل ادغام ارائه نمی‌دهد؛ واقعیت‌ها را در گزارش قابلیت Aimobix ببینید.</string>
+    <string name="integrated">یکپارچه‌شده</string>
+    <string name="not_integrated">در این نسخه یکپارچه نشده است</string>
+    <string name="smart_mode">حالت هوشمند</string>
+    <string name="smart_mode_desc">پیشنهاد موتور بر اساس سابقه واقعی اتصال</string>
+    <string name="smart_pick">استفاده از موتور پیشنهادی</string>
+
+    <!-- Engine detail -->
+    <string name="capabilities">قابلیت‌ها</string>
+    <string name="capability_ipv6">IPv6</string>
+    <string name="capability_custom_dns">DNS سفارشی</string>
+    <string name="capability_custom_mtu">MTU سفارشی</string>
+    <string name="capability_per_app">مسیریابی per-app</string>
+    <string name="capability_kill_switch">Kill switch</string>
+    <string name="capability_udp">UDP</string>
+    <string name="capability_chain">زنجیره اتصال</string>
+    <string name="supported">پشتیبانی می‌شود</string>
+    <string name="unsupported">پشتیبانی نمی‌شود</string>
+    <string name="readiness_checks">بررسی‌های آمادگی</string>
+    <string name="redacted_log">گزارش بدون اطلاعات حساس</string>
+    <string name="select_profile">انتخاب پروفایل</string>
+    <string name="no_profiles_for_engine">این موتور به یک پروفایل نیاز دارد. ابتدا یکی اضافه کنید.</string>
+    <string name="permission_title">مجوز VPN</string>
+    <string name="granted">داده شده</string>
+    <string name="not_granted">داده نشده</string>
+    <string name="unknown">نامشخص</string>
+    <string name="aimobix_report">گزارش قابلیت Aimobix</string>
+    <string name="aimobix_blocker">وضعیت مخزن</string>
+    <string name="official_route">مسیر رسمی</string>
+    <string name="reason_label">دلیل</string>
+    <string name="state_label">وضعیت</string>
+    <string name="abi_label">معماری پردازنده</string>
+
+    <!-- Profiles -->
+    <string name="profiles_title">پروفایل‌ها</string>
+    <string name="add_profile">افزودن پروفایل</string>
+    <string name="paste_link">چسباندن لینک اشتراکی</string>
+    <string name="scan_qr">اسکن کد QR</string>
+    <string name="manual_entry">ورود دستی</string>
+    <string name="profile_name">نام</string>
+    <string name="protocol">پروتکل</string>
+    <string name="address">آدرس</string>
+    <string name="port">پورت</string>
+    <string name="credential">شناسه یا گذرواژه</string>
+    <string name="method_label">رمزنگاری (Shadowsocks)</string>
+    <string name="transport_label">نوع انتقال</string>
+    <string name="security_label">لایه امنیتی</string>
+    <string name="sni_label">SNI</string>
+    <string name="save">ذخیره</string>
+    <string name="cancel">انصراف</string>
+    <string name="delete">حذف</string>
+    <string name="rename">تغییر نام</string>
+    <string name="categorize">تعیین دسته</string>
+    <string name="set_default">پیش‌فرض کردن</string>
+    <string name="is_default">پیش‌فرض</string>
+    <string name="test">آزمایش</string>
+    <string name="testing">در حال آزمایش</string>
+    <string name="last_test">آخرین آزمایش</string>
+    <string name="test_failed">ناموفق</string>
+    <string name="test_ok">موفق</string>
+    <string name="category">دسته</string>
+    <string name="empty_profiles">هنوز پروفایلی وجود ندارد. یکی اضافه کنید یا اشتراک وارد کنید.</string>
+    <string name="invalid_link">لینک اشتراکی قابل تحلیل نیست.</string>
+    <string name="qr_prompt">دوربین را روی کد QR حاوی لینک اشتراکی بگیرید</string>
+    <string name="profile_saved">پروفایل ذخیره شد</string>
+    <string name="required_fields_missing">آدرس و پورت الزامی هستند.</string>
+
+    <!-- Subscriptions -->
+    <string name="subscriptions_title">اشتراک‌ها</string>
+    <string name="add_subscription">افزودن اشتراک</string>
+    <string name="sub_name">نام</string>
+    <string name="sub_url">آدرس اشتراک (http/https)</string>
+    <string name="refresh_now">به‌روزرسانی همین حالا</string>
+    <string name="last_updated">آخرین به‌روزرسانی</string>
+    <string name="profile_count">%1$d پروفایل</string>
+    <string name="never">هرگز</string>
+    <string name="empty_subscriptions">هنوز اشتراکی وجود ندارد.</string>
+    <string name="sub_added">اشتراک افزوده شد. برای دریافت پروفایل‌ها از «به‌روزرسانی همین حالا» استفاده کنید.</string>
+    <string name="sub_invalid_url">آدرس باید با http:// یا https:// شروع شود.</string>
+    <string name="import_from_qr">وارد کردن لینک اشتراک از QR</string>
+
+    <!-- Chain -->
+    <string name="chain_title">زنجیره اتصال</string>
+    <string name="chain_entry">ورودی</string>
+    <string name="chain_exit">خروجی</string>
+    <string name="chain_clear">پاک کردن</string>
+    <string name="chain_valid">زنجیره سازگار است</string>
+    <string name="chain_invalid">زنجیره رد شد: %1$s</string>
+    <string name="connect_chain">اتصال زنجیره</string>
+    <string name="proven_chains">زنجیره‌های اثبات‌شده</string>
+    <string name="dependency_check">کتابخانه‌های بومی هر مرحله</string>
+    <string name="chain_empty">حداقل یک موتور انتخاب کنید.</string>
+
+    <!-- Tools -->
+    <string name="tools_title">ابزارهای شبکه</string>
+    <string name="tcp_ping">پینگ TCP</string>
+    <string name="host">میزبان</string>
+    <string name="run_test">اجرا</string>
+    <string name="median_label">میانه</string>
+    <string name="jitter_label">جیتر</string>
+    <string name="series_label">توالی</string>
+    <string name="download_test">آزمایش دانلود</string>
+    <string name="upload_test">آزمایش آپلود</string>
+    <string name="size_one_mb">۱ مگابایت</string>
+    <string name="size_ten_mb">۱۰ مگابایت</string>
+    <string name="size_fifty_mb">۵۰ مگابایت</string>
+    <string name="size_hundred_mb">۱۰۰ مگابایت</string>
+    <string name="via_tunnel">از طریق تونل</string>
+    <string name="direct">مستقیم</string>
+    <string name="ip_country">IP و کشور</string>
+    <string name="dns_leak_check">بررسی نشت DNS</string>
+    <string name="system_resolver">مسیر سیستم</string>
+    <string name="doh_resolver">مسیر DoH</string>
+    <string name="answers_differ">پاسخ‌ها متفاوت‌اند؛ مسیر سیستم با مسیر DoH یکی نیست.</string>
+    <string name="answers_match">پاسخ‌ها یکسان‌اند.</string>
+    <string name="ipv6_status">IPv6</string>
+    <string name="available">موجود</string>
+    <string name="unavailable">در دسترس نیست</string>
+    <string name="network_state">وضعیت شبکه</string>
+    <string name="online">آنلاین</string>
+    <string name="offline">آفلاین</string>
+    <string name="metered">حجمی</string>
+    <string name="validated_connection">تأییدشده توسط اپراتور</string>
+    <string name="traffic_usage">مصرف ترافیک (تونل)</string>
+    <string name="test_failed_message">آزمایش ناموفق بود: %1$s</string>
+
+    <!-- Statistics -->
+    <string name="statistics_title">آمار</string>
+    <string name="session_stats">نشست فعلی</string>
+    <string name="total_down">دانلودشده</string>
+    <string name="total_up">آپلودشده</string>
+    <string name="sessions_history">تاریخچه نشست‌ها</string>
+    <string name="per_engine_usage">نتایج هر موتور</string>
+    <string name="no_sessions">هنوز نشستی ثبت نشده است.</string>
+    <string name="last_success">آخرین موفقیت</string>
+    <string name="last_failure">آخرین شکست</string>
+    <string name="failure_streak">شکست‌های متوالی</string>
+    <string name="avg_proven_ping">میانگین پینگ اثبات‌شده</string>
+
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">عیب‌یابی</string>
+    <string name="session_timeline">خط زمانی نشست</string>
+    <string name="engine_states">وضعیت موتورها</string>
+    <string name="vpn_permission">مجوز VPN</string>
+    <string name="export_report">برون‌بری گزارش</string>
+    <string name="log_live">گزارش زنده (بدون اطلاعات حساس)</string>
+    <string name="native_libraries">کتابخانه‌های بومی</string>
+    <string name="vpn_interfaces">رابط‌های VPN فعال</string>
+    <string name="report_exported">گزارش برون‌بری شد؛ مکان اشتراک‌گذاری را انتخاب کنید.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="appearance">ظاهر</string>
+    <string name="theme">پوسته</string>
+    <string name="theme_dark">تیره</string>
+    <string name="theme_amoled">AMOLED</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_system">سیستمی</string>
+    <string name="language">زبان</string>
+    <string name="language_fa">فارسی</string>
+    <string name="language_en">انگلیسی</string>
+    <string name="language_system">سیستمی</string>
+    <string name="network_section">شبکه</string>
+    <string name="network_settings_link">DNS، MTU، IPv6، اتصال مجدد</string>
+    <string name="dns_mode">حالت DNS</string>
+    <string name="dns_servers_editor">سرورهای DNS</string>
+    <string name="add_server">افزودن سرور</string>
+    <string name="remove_server">حذف</string>
+    <string name="ipv6_toggle">IPv6</string>
+    <string name="mtu">MTU</string>
+    <string name="connection_timeout">مهلت اتصال (ثانیه)</string>
+    <string name="auto_reconnect">اتصال مجدد خودکار</string>
+    <string name="max_attempts">بیشینه تلاش‌های اتصال مجدد</string>
+    <string name="kill_switch">Kill switch</string>
+    <string name="allow_lan">اجازه LAN</string>
+    <string name="per_app_routing">مسیریابی per-app</string>
+    <string name="per_app_mode_none">خاموش</string>
+    <string name="per_app_mode_bypass">دور زدن برنامه‌های انتخاب‌شده</string>
+    <string name="per_app_mode_allow">فقط برنامه‌های انتخاب‌شده</string>
+    <string name="choose_apps">انتخاب برنامه‌ها</string>
+    <string name="per_app_picker_title">انتخاب برنامه‌ها</string>
+    <string name="search_hint">جست‌وجو</string>
+    <string name="selected_count">%1$d انتخاب شد</string>
+    <string name="engine_section">موتور</string>
+    <string name="active_engine_setting">موتور فعال</string>
+    <string name="subscription_section">به‌روزرسانی خودکار اشتراک</string>
+    <string name="auto_update_interval">بازه به‌روزرسانی (ساعت)</string>
+    <string name="updates_section">به‌روزرسانی‌ها</string>
+    <string name="check_updates">بررسی به‌روزرسانی</string>
+    <string name="latest_version">آخرین نسخه</string>
+    <string name="up_to_date">به‌روز هستید.</string>
+    <string name="update_available">به‌روزرسانی موجود است: %1$s</string>
+    <string name="changelog">تغییرات</string>
+    <string name="release_assets">فایل‌های انتشار</string>
+    <string name="update_check_failed">بررسی به‌روزرسانی ناموفق بود: %1$s</string>
+    <string name="update_note">به‌روزرسانی‌ها در صورت انتشار، با SHA-256 اعلام‌شده در یادداشت انتشار راستی‌آزمایی می‌شوند. این بیلد اثر انگشت امضای ثابت‌شده ندارد.</string>
+    <string name="about_link">درباره</string>
+
+    <!-- About -->
+    <string name="about_title">درباره TALA VPN</string>
+    <string name="app_version">نسخه</string>
+    <string name="architecture">معماری</string>
+    <string name="about_body">TALA VPN چند هسته موتور واقعی را پشت یک VpnService واحد اجرا می‌کند: Aether (WARP/MASQUE/WireGuard)، WayOut و Xray، به‌همراه گزارش صادقانه قابلیت Aimobix. معماری و الگوهای نظارت از پروژه‌های AGPL-3.0 به نام‌های AetherMobile و WayOut گرفته شده است.</string>
+    <string name="licenses_title">مجوزها</string>
+    <string name="agpl_note">TALA VPN تحت مجوز AGPL-3.0-or-later منتشر می‌شود. توزیع آن مستلزم انتشار کامل کد منبع متناظر است، از جمله نسخه دقیق هر هسته موتور همراه‌شده.</string>
+    <string name="aimobix_note">Aimobix هیچ کد منبع یا SDK منتشر نمی‌کند؛ TALA به‌جای یکپارچه‌سازی جعلی، گزارش صادقانه قابلیت را ارائه می‌دهد.</string>
+    <string name="third_party_note">اجزای ثالث: هسته Aether (AGPL-3.0)، Xray-core (MPL-2.0)، hev-socks5-tunnel (MIT)، ZXing (Apache-2.0)، OkHttp (Apache-2.0)، Jetpack Compose، Room و DataStore (Apache-2.0)، BouncyCastle (مجوز Bouncy Castle).</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_1_title">چند موتور واقعی</string>
+    <string name="onboarding_1_body">موتورهای Aether، WayOut و Xray به‌صورت خطوط لوله نظارت‌شده پشت یک VpnService اجرا می‌شوند. هر موتور قابلیت‌ها، نسخه و عیب‌یابی واقعی خود را نشان می‌دهد.</string>
+    <string name="onboarding_2_title">حریم خصوصی در بنیان</string>
+    <string name="onboarding_2_body">اطلاعات ورود با کی‌استور سخت‌افزاری رمزنگاری می‌شود، گزارش‌ها پیش از ذخیره‌سازی بدون اطلاعات حساس می‌شوند و هیچ داده‌ای جعل نمی‌شود: آمار و وضعیت‌ها از خود موتورها می‌آیند.</string>
+    <string name="onboarding_3_title">پروفایل‌ها و زنجیره‌ها</string>
+    <string name="onboarding_3_body">پروفایل‌ها را با لینک اشتراکی یا کد QR وارد کنید، با اشتراک‌ها به‌روز نگه‌شان دارید و زنجیره‌های اتصال اثبات‌شده‌ای مانند Aether به Xray بسازید.</string>
+    <string name="get_started">شروع کنید</string>
+    <string name="next">بعدی</string>
+    <string name="skip">رد کردن</string>
+
+    <!-- Errors / misc -->
+    <string name="loading">در حال بارگیری</string>
+    <string name="error_generic">خطا</string>
+    <string name="confirm_delete">این مورد حذف شود؟</string>
+    <string name="dismiss">بستن</string>
+    <string name="ok">تأیید</string>
+</resources>

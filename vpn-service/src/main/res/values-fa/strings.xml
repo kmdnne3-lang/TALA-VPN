@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (C) 2026 TALA VPN contributors -->
+<resources>
+    <string name="tala_vpn_notification_channel_name">وضعیت اتصال VPN</string>
+    <string name="tala_vpn_notification_title">TALA VPN</string>
+    <string name="tala_vpn_state_connecting">در حال برقراری تونل…</string>
+    <string name="tala_vpn_state_connected">تونل فعال است</string>
+    <string name="tala_vpn_state_disconnecting">در حال قطع اتصال…</string>
+    <string name="tala_vpn_state_disconnected">تونل قطع شد</string>
+</resources>

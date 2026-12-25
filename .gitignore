@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 TALA VPN contributors
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# IDE / local environment
+.idea/
+local.properties
+*.iml
+
+# Engine core download cache (binaries are re-fetched + pin-verified by
+# scripts/fetch-cores.sh; see scripts/pins.sha256)
+.cache/
+.verify-binary-hashes.tmp
+
+# Signing material — NEVER commit keystores or passwords
+*.keystore
+*.jks
+keystore.properties
+
+# OS noise
+.DS_Store
