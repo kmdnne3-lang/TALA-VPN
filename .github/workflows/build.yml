@@ -23,7 +23,14 @@ jobs:
           java-version: "17"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        # The runner ships the SDK preinstalled; android-actions/setup-android
+        # relies on an interactive sdkmanager --licenses that fails on
+        # current runners, so licenses are accepted by writing the official
+        # hash files directly.
+        run: |
+          mkdir -p "$ANDROID_HOME/licenses"
+          printf "8933bad161594cddfd458de04b6c8f21c9fc6c73\n24333f8a63b6825fb9bc5f9fbef9b4788fe18bd3\nd56f5187479451eabf01fb78af6dfcb131a6481e" > "$ANDROID_HOME/licenses/android-sdk-license"
+          printf "84831b9409646a918e30573bab4c9c9136d617a0" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
 
       - name: Fetch engine cores
         env:
@@ -35,7 +42,7 @@ jobs:
         run: scripts/verify-build.sh
 
       - name: Run unit tests
-        run: gradle testDebugUnitTest --stacktrace
+        run: ./gradlew testDebugUnitTest --stacktrace
 
       - name: Upload test reports
         if: always()
@@ -62,7 +69,14 @@ jobs:
           java-version: "17"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        # The runner ships the SDK preinstalled; android-actions/setup-android
+        # relies on an interactive sdkmanager --licenses that fails on
+        # current runners, so licenses are accepted by writing the official
+        # hash files directly.
+        run: |
+          mkdir -p "$ANDROID_HOME/licenses"
+          printf "8933bad161594cddfd458de04b6c8f21c9fc6c73\n24333f8a63b6825fb9bc5f9fbef9b4788fe18bd3\nd56f5187479451eabf01fb78af6dfcb131a6481e" > "$ANDROID_HOME/licenses/android-sdk-license"
+          printf "84831b9409646a918e30573bab4c9c9136d617a0" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
 
       - name: Fetch engine cores
         env:
@@ -73,7 +87,7 @@ jobs:
         run: scripts/verify-build.sh
 
       - name: Build debug APK
-        run: gradle assembleDebug --stacktrace
+        run: ./gradlew assembleDebug --stacktrace
 
       - name: Build release APK (unsigned unless signing secrets are provided)
         env:
@@ -86,7 +100,7 @@ jobs:
           TALA_SIGNING_STORE_PASSWORD: ${{ secrets.TALA_SIGNING_STORE_PASSWORD }}
           TALA_SIGNING_KEY_ALIAS: ${{ secrets.TALA_SIGNING_KEY_ALIAS }}
           TALA_SIGNING_KEY_PASSWORD: ${{ secrets.TALA_SIGNING_KEY_PASSWORD }}
-        run: gradle assembleRelease --stacktrace
+        run: ./gradlew assembleRelease --stacktrace
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
