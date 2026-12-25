@@ -223,14 +223,15 @@ fetch_aether() {
 fetch_hev() {
     command -v git >/dev/null 2>&1 || fail "git is required for hev-socks5-tunnel"
 
-    # Prebuilt path: when TALA_HEV_PREBUILT=1 (or no NDK is available),
-    # fetch the OFFICIAL android binaries from the heiher/hev-socks5-tunnel
-    # release instead of building from source. Same integrity contract:
-    # every binary is hashed and pinned.
-    if [ "${TALA_HEV_PREBUILT:-0}" = "1" ] || [ -z "${ANDROID_NDK_HOME:-}" ]; then
+    # DEFAULT: fetch the OFFICIAL android binaries from the
+    # heiher/hev-socks5-tunnel release. This is the reproducible path —
+    # every binary is hashed and pinned (same integrity contract as the
+    # other cores). Set TALA_HEV_FROM_SOURCE=1 to build from source
+    # instead (requires ANDROID_NDK_HOME + make).
+    if [ "${TALA_HEV_FROM_SOURCE:-0}" != "1" ]; then
         local repo="heiher/hev-socks5-tunnel"
         local version="${HEV_VERSION:-$(latest_release_tag "$repo")}"
-        log "hev-socks5-tunnel (official prebuilt): $version"
+        log "hev-socks5-tunnel (official release binaries): $version"
         for abi in "${ABIS[@]}"; do
             local asset="hev-socks5-tunnel-android-$abi"
             local asset_path="$CACHE_DIR/$asset"
@@ -250,6 +251,7 @@ fetch_hev() {
         return 0
     fi
 
+    # --------------------------- source-build path (opt-in) -----------------
     # Resolve the NDK: ANDROID_NDK_HOME first, then the standard SDK layout.
     if [ -z "${ANDROID_NDK_HOME:-}" ]; then
         if [ -x "${ANDROID_HOME:-/nonexistent}/ndk-build" ]; then
@@ -258,7 +260,7 @@ fetch_hev() {
             export ANDROID_NDK_HOME="$(compgen -G "$ANDROID_HOME/ndk/*/ndk-build" | head -n1 | xargs dirname)"
         fi
     fi
-    [ -n "${ANDROID_NDK_HOME:-}" ] || fail "ANDROID_NDK_HOME is required to build hev-socks5-tunnel (or set ANDROID_HOME with an installed NDK)"
+    [ -n "${ANDROID_NDK_HOME:-}" ] || fail "ANDROID_NDK_HOME is required for the source build (or unset TALA_HEV_FROM_SOURCE to use the official release binaries)"
     [ -x "$ANDROID_NDK_HOME/ndk-build" ] || fail "$ANDROID_NDK_HOME/ndk-build not found — is ANDROID_NDK_HOME set correctly?"
     command -v make >/dev/null 2>&1 || fail "make is required for the hev build"
 
@@ -279,24 +281,23 @@ fetch_hev() {
         git -C "$src" fetch --quiet origin main \
             || fail "git fetch of hev-socks5-tunnel main failed"
         git -C "$src" checkout --quiet origin/main
-        local resolved
-        resolved="$(git -C "$src" rev-parse HEAD)"
-        printf '%s\n' "$resolved" > "$HEV_COMMIT_FILE"
-        log "hev-socks5-tunnel: unpinned (latest main); resolved commit $resolved recorded in $HEV_COMMIT_FILE — pin HEV_COMMIT for reproducible builds"
+        log "hev-socks5-tunnel: unpinned (latest main) — set HEV_COMMIT for reproducible builds"
     fi
 
     local resolved
     resolved="$(git -C "$src" rev-parse HEAD)"
-    # The hev source pin IS the commit hash; it is recorded as a comment
-    # in pins.sha256 (the file's hash lines are reserved for binaries)
-    # and in scripts/hev-commit.txt for the CI log.
     if ! grep -Fqx "# hev-socks5-tunnel $resolved" "$PINS_FILE"; then
         printf '# hev-socks5-tunnel %s\n' "$resolved" >> "$PINS_FILE"
     fi
     printf '%s\n' "$resolved" > "$HEV_COMMIT_FILE"
     log "hev-socks5-tunnel source commit: $resolved (recorded)"
 
-    ( cd "$src" && "$ANDROID_NDK_HOME/ndk-build" -j"$(nproc)" ) \
+    ( cd "$src" && "$ANDROID_NDK_HOME/ndk-build" \
+        NDK_PROJECT_PATH="$src" \
+        APP_BUILD_SCRIPT="$src/jni/Android.mk" \
+        NDK_APPLICATION_MK="$src/jni/Application.mk" \
+        NDK_OUT="$src/obj" NDK_LIBS_OUT="$src/libs" \
+        -j"$(nproc)" ) \
         || fail "ndk-build failed for hev-socks5-tunnel"
 
     for abi in "${ABIS[@]}"; do
